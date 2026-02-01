@@ -1,0 +1,10 @@
+# Environment Variables (Secrets)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS specific
+.DS_Store
+Thumbs.db
