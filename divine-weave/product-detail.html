@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Kasavu Saree - Divine Weave</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        cream: '#F5F5DC',
+                        'dark-green': '#004D40',
+                        'off-white': '#FAF9F6',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body class="bg-off-white text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold text-gold tracking-wider flex items-center gap-2">
+                <i class="fas fa-feather-alt"></i> DIVINE WEAVE
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="index.html" class="hover:text-gold transition">Home</a>
+                <a href="products.html" class="text-gold font-bold transition">Kasavu Sarees</a>
+                <a href="products.html" class="hover:text-gold transition">Men's Dhoti</a>
+                <a href="tracking.html" class="hover:text-gold transition">Track Order</a>
+            </div>
+            <div class="flex items-center space-x-6 text-gray-600">
+                <a href="#" class="hover:text-gold"><i class="fas fa-search"></i></a>
+                <a href="cart.html" class="hover:text-gold relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-dark-green text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                </a>
+                <button onclick="toggleMenu()" class="md:hidden focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-4 shadow-lg absolute w-full">
+            <a href="index.html" class="block text-gray-700 hover:text-gold">Home</a>
+            <a href="products.html" class="block text-gray-700 hover:text-gold">Kasavu Sarees</a>
+            <a href="products.html" class="block text-gray-700 hover:text-gold">Men's Dhoti</a>
+            <a href="tracking.html" class="block text-gray-700 hover:text-gold">Track Order</a>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="pt-24 pb-4 bg-cream/30">
+        <div class="container mx-auto px-4 text-sm text-gray-500">
+            <a href="index.html" class="hover:text-gold">Home</a> <span class="mx-2">/</span>
+            <a href="products.html" class="hover:text-gold">Kasavu Sarees</a> <span class="mx-2">/</span>
+            <span class="text-dark-green font-semibold">Classic Kasavu Saree</span>
+        </div>
+    </div>
+
+    <!-- Product Detail -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-12">
+
+            <!-- Image Gallery -->
+            <div class="w-full md:w-1/2">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-4 relative group">
+                    <img id="main-image" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Product Image" class="w-full h-auto object-cover hover:scale-105 transition duration-500 cursor-zoom-in">
+                    <span class="absolute top-4 left-4 bg-gold text-white px-3 py-1 text-xs font-bold uppercase tracking-wide">Best Seller</span>
+                </div>
+                <div class="flex space-x-4 overflow-x-auto pb-2">
+                    <img onclick="changeImage(this.src)" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="w-24 h-24 object-cover rounded cursor-pointer border-2 border-transparent hover:border-gold transition">
+                    <img onclick="changeImage(this.src)" src="https://images.unsplash.com/photo-1629814407572-c0a6b723528f?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="w-24 h-24 object-cover rounded cursor-pointer border-2 border-transparent hover:border-gold transition">
+                    <img onclick="changeImage(this.src)" src="https://images.unsplash.com/photo-1583391724373-7c3855a90103?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" class="w-24 h-24 object-cover rounded cursor-pointer border-2 border-transparent hover:border-gold transition">
+                </div>
+            </div>
+
+            <!-- Details -->
+            <div class="w-full md:w-1/2">
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-dark-green mb-2">Classic Kasavu Saree</h1>
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="text-2xl font-bold text-gold">₹1,299</span>
+                    <span class="text-gray-400 line-through text-lg">₹1,599</span>
+                    <span class="text-green-600 text-sm font-semibold">18% OFF</span>
+                </div>
+
+                <div class="flex items-center gap-1 text-yellow-500 text-sm mb-6">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-gray-500 ml-2">(124 Reviews)</span>
+                </div>
+
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Embrace the tradition with our Classic Kasavu Saree, handwoven from the finest cotton with pure gold zari border. Perfect for festivals, weddings, and special occasions. The soft texture ensures comfort all day long.
+                </p>
+
+                <div class="mb-6">
+                    <label class="block font-bold text-gray-700 mb-2">Size</label>
+                    <div class="flex space-x-3">
+                        <button class="border border-gray-300 px-4 py-2 rounded hover:border-gold hover:text-gold focus:ring-2 focus:ring-gold focus:outline-none transition">Free Size</button>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block font-bold text-gray-700 mb-2">Blouse Piece</label>
+                    <div class="flex space-x-3">
+                        <button class="border border-gold text-gold bg-gold/10 px-4 py-2 rounded focus:outline-none">With Blouse Piece</button>
+                        <button class="border border-gray-300 px-4 py-2 rounded hover:border-gold hover:text-gold transition">Without Blouse Piece</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                    <div class="flex border border-gray-300 rounded overflow-hidden w-max">
+                        <button class="px-3 py-2 hover:bg-gray-100">-</button>
+                        <input type="text" value="1" class="w-12 text-center border-x border-gray-300 outline-none">
+                        <button class="px-3 py-2 hover:bg-gray-100">+</button>
+                    </div>
+                    <button onclick="addToCart('Classic Kasavu Saree')" class="flex-1 bg-dark-green text-white px-6 py-3 rounded hover:bg-green-900 transition font-semibold shadow-lg">
+                        <i class="fas fa-shopping-bag mr-2"></i> Add to Cart
+                    </button>
+                    <button class="flex-1 border-2 border-gold text-gold px-6 py-3 rounded hover:bg-gold hover:text-white transition font-semibold">
+                        Buy Now
+                    </button>
+                </div>
+
+                <div class="border-t pt-6">
+                    <a href="https://wa.me/919876543210" target="_blank" class="flex items-center gap-2 text-green-600 font-semibold hover:underline">
+                        <i class="fab fa-whatsapp text-xl"></i> Enquire on WhatsApp
+                    </a>
+                </div>
+
+                <!-- Features -->
+                <div class="grid grid-cols-2 gap-4 mt-8 text-sm text-gray-600">
+                    <div class="flex items-center gap-2"><i class="fas fa-truck text-gold"></i> Free Shipping</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-undo text-gold"></i> 7 Days Return</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-shield-alt text-gold"></i> Secure Payment</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-certificate text-gold"></i> Authentic Handloom</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description Tabs -->
+        <div class="mt-16">
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                    <a href="#" class="border-gold text-gold whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Description</a>
+                    <a href="#" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Additional Information</a>
+                    <a href="#" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Reviews (124)</a>
+                </nav>
+            </div>
+            <div class="py-8 text-gray-600 leading-relaxed">
+                <p class="mb-4">
+                    The Kasavu saree is a traditional clothing of women in Kerala, South India. The white and gold combination is considered auspicious and is worn during festive occasions like Onam, Vishu, and weddings.
+                </p>
+                <p>
+                    This particular piece is handwoven by skilled artisans from Balaramapuram. The fabric is breathable and soft, making it suitable for the tropical climate. The golden zari border adds a touch of royalty and elegance.
+                </p>
+                <ul class="list-disc ml-5 mt-4 space-y-2">
+                    <li><strong>Material:</strong> 100% Cotton</li>
+                    <li><strong>Zari:</strong> High-quality tested Zari</li>
+                    <li><strong>Weave:</strong> Handloom</li>
+                    <li><strong>Origin:</strong> Kerala, India</li>
+                    <li><strong>Care:</strong> Dry Clean Only</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-12">
+            <h3 class="text-2xl font-serif font-bold text-dark-green mb-8">You May Also Like</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Product Card (Reused) -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                    <a href="product-detail.html">
+                        <img src="https://images.unsplash.com/photo-1629814407572-c0a6b723528f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-64 object-cover">
+                    </a>
+                    <div class="p-4">
+                        <h3 class="font-serif text-lg truncate">Premium Gold Zari Dhoti</h3>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-gold font-bold">₹999</span>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                    <a href="product-detail.html">
+                        <img src="https://images.unsplash.com/photo-1583391724373-7c3855a90103?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-64 object-cover">
+                    </a>
+                    <div class="p-4">
+                        <h3 class="font-serif text-lg truncate">Set Mundu</h3>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-gold font-bold">₹1,850</span>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                    <a href="product-detail.html">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-64 object-cover">
+                    </a>
+                    <div class="p-4">
+                        <h3 class="font-serif text-lg truncate">Temple Border Saree</h3>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-gold font-bold">₹1,599</span>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                    <a href="product-detail.html">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-64 object-cover">
+                    </a>
+                    <div class="p-4">
+                        <h3 class="font-serif text-lg truncate">Silver Kasavu Saree</h3>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-gold font-bold">₹1,350</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-green text-cream py-12 mt-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="font-serif text-2xl font-bold mb-4 text-gold">Divine Weave</h4>
+                <p class="text-sm opacity-80">Preserving the legacy of Kerala's handloom tradition with modern elegance.</p>
+                <div class="mt-4 flex space-x-4">
+                    <a href="#" class="hover:text-gold"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gold"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-gold"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-white">Quick Links</h4>
+                <ul class="space-y-2 text-sm opacity-80">
+                    <li><a href="index.html" class="hover:text-gold">Home</a></li>
+                    <li><a href="products.html" class="hover:text-gold">Shop</a></li>
+                    <li><a href="#" class="hover:text-gold">About Us</a></li>
+                    <li><a href="#" class="hover:text-gold">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-white">Customer Care</h4>
+                <ul class="space-y-2 text-sm opacity-80">
+                    <li><a href="tracking.html" class="hover:text-gold">Track Order</a></li>
+                    <li><a href="#" class="hover:text-gold">Shipping Policy</a></li>
+                    <li><a href="#" class="hover:text-gold">Returns & Exchange</a></li>
+                    <li><a href="#" class="hover:text-gold">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-white">Contact Us</h4>
+                <p class="text-sm opacity-80 mb-2"><i class="fas fa-map-marker-alt mr-2"></i> Kochi, Kerala, India</p>
+                <p class="text-sm opacity-80 mb-2"><i class="fas fa-phone mr-2"></i> +91 98765 43210</p>
+                <p class="text-sm opacity-80"><i class="fas fa-envelope mr-2"></i> hello@divineweave.com</p>
+            </div>
+        </div>
+        <div class="border-t border-white/20 mt-12 pt-6 text-center text-sm opacity-60">
+            &copy; 2024 Divine Weave. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
